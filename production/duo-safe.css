@@ -1,0 +1,8 @@
+
+/* Duoの外側、展開時、左右反転に合わせて制御部の余白を再計算します。 */
+:root { --zo-l:env(safe-area-inset-left,0px); --zo-r:env(safe-area-inset-right,0px); --zo-span:calc(100vw - var(--zo-l) - var(--zo-r)); } /* OSの左右実測値を別々に使用します。 */
+html { scroll-padding-left:var(--zo-l); scroll-padding-right:var(--zo-r); } /* フォーカス時の移動先も保護します。 */
+body .zou-notice { left:calc(12px + var(--zo-l)); right:calc(12px + var(--zo-r)); } /* 更新ボタンを安全領域に収めます。 */
+body dialog:modal:not(#recordingDialog) { left:var(--zo-l); right:var(--zo-r); max-width:calc(var(--zo-span) - 16px); box-sizing:border-box; } /* ダイアログの端の操作を保護します。 */
+html { padding-left:var(--zo-l); padding-right:var(--zo-r); box-sizing:border-box; } /* 既に安全幅に調整されたSafariでは余白を増やしません。 */
+@media(min-width:901px) { body .rail { left:var(--zo-l); } } /* 練習一覧の固定ナビゲーションを左のシステム表示から離します。 */
